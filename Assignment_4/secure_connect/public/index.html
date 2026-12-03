@@ -1,0 +1,488 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Connect — Rich Theme Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            headline: ['"Space Grotesk"', 'sans-serif'],
+            body: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    :root,
+    [data-theme="cobalt"] {
+      --bg-app: #EEF3FA;
+      --bg-panel: #FFFFFF;
+      --bg-subtle: #F4F7FC;
+      --bg-elevated: #E8EFFA;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --border-soft: #CBD5E1;
+      --brand-primary: #1D4ED8;
+      --brand-primary-hover: #1E40AF;
+      --brand-on-primary: #FFFFFF;
+      --brand-tint: #DBEAFE;
+      --brand-tint-text: #1E3A8A;
+      --accent-emerald: #047857;
+      --accent-emerald-bg: #D1FAE5;
+      --accent-amber: #B45309;
+      --accent-amber-bg: #FEF3C7;
+      --accent-rose: #BE123C;
+      --accent-rose-bg: #FFE4E6;
+      --accent-teal: #0F766E;
+      --accent-teal-bg: #CCFBF1;
+    }
+
+    [data-theme="midnight"] {
+      --bg-app: #0B1120;
+      --bg-panel: #111827;
+      --bg-subtle: #1E293B;
+      --bg-elevated: #273549;
+      --text-main: #F8FAFC;
+      --text-muted: #CBD5E1;
+      --border-soft: #334155;
+      --brand-primary: #0284C7;
+      --brand-primary-hover: #0369A1;
+      --brand-on-primary: #FFFFFF;
+      --brand-tint: #0C4A6E;
+      --brand-tint-text: #E0F2FE;
+      --accent-emerald: #34D399;
+      --accent-emerald-bg: #064E3B;
+      --accent-amber: #FBBF24;
+      --accent-amber-bg: #78350F;
+      --accent-rose: #FB7185;
+      --accent-rose-bg: #881337;
+      --accent-teal: #2DD4BF;
+      --accent-teal-bg: #134E4A;
+    }
+
+    [data-theme="sunset"] {
+      --bg-app: #FDF6F0;
+      --bg-panel: #FFFFFF;
+      --bg-subtle: #FAF0E6;
+      --bg-elevated: #F5E6D8;
+      --text-main: #291811;
+      --text-muted: #6B4C3B;
+      --border-soft: #E5CFC0;
+      --brand-primary: #C2410C;
+      --brand-primary-hover: #9A3412;
+      --brand-on-primary: #FFFFFF;
+      --brand-tint: #FFEDD5;
+      --brand-tint-text: #7C2D12;
+      --accent-emerald: #0F766E;
+      --accent-emerald-bg: #CCFBF1;
+      --accent-amber: #B45309;
+      --accent-amber-bg: #FEF3C7;
+      --accent-rose: #BE123C;
+      --accent-rose-bg: #FFE4E6;
+      --accent-teal: #0369A1;
+      --accent-teal-bg: #E0F2FE;
+    }
+
+    [data-theme="plum"] {
+      --bg-app: #F5F2FA;
+      --bg-panel: #FFFFFF;
+      --bg-subtle: #F0EBF8;
+      --bg-elevated: #E6DDF5;
+      --text-main: #1E1433;
+      --text-muted: #584B73;
+      --border-soft: #D3C6EB;
+      --brand-primary: #6D28D9;
+      --brand-primary-hover: #5B21B6;
+      --brand-on-primary: #FFFFFF;
+      --brand-tint: #EDE9FE;
+      --brand-tint-text: #4C1D95;
+      --accent-emerald: #047857;
+      --accent-emerald-bg: #D1FAE5;
+      --accent-amber: #B45309;
+      --accent-amber-bg: #FEF3C7;
+      --accent-rose: #BE185D;
+      --accent-rose-bg: #FCE7F3;
+      --accent-teal: #0F766E;
+      --accent-teal-bg: #CCFBF1;
+    }
+
+    body {
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+
+    .theme-panel {
+      background-color: var(--bg-panel);
+      border-color: var(--border-soft);
+    }
+
+    .theme-subtle {
+      background-color: var(--bg-subtle);
+      border-color: var(--border-soft);
+    }
+
+    .theme-elevated {
+      background-color: var(--bg-elevated);
+    }
+
+    .theme-text-muted {
+      color: var(--text-muted);
+    }
+
+    .theme-btn-primary {
+      background-color: var(--brand-primary);
+      color: var(--brand-on-primary);
+    }
+
+    .theme-btn-primary:hover {
+      background-color: var(--brand-primary-hover);
+    }
+
+    .theme-brand-tint {
+      background-color: var(--brand-tint);
+      color: var(--brand-tint-text);
+    }
+  </style>
+</head>
+<body class="font-body antialiased" data-theme="cobalt">
+  <div class="min-h-[1024px] w-full p-4 sm:p-6 lg:p-8 flex items-center justify-center" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="w-full max-w-6xl rounded-2xl theme-panel border shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+
+      <!-- LEFT SIDEBAR: Account, Rooms, Participants -->
+      <aside class="lg:col-span-4 theme-subtle border-b lg:border-b-0 lg:border-r p-5 flex flex-col gap-5">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl theme-btn-primary flex items-center justify-center shadow-sm shrink-0">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">encrypted</span>
+            </div>
+            <div>
+              <h1 class="font-headline text-xl font-bold tracking-tight">Secure Connect</h1>
+              <p class="font-mono text-xs theme-text-muted">v2.4 · Real-time Socket</p>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold" style="background-color: var(--accent-emerald-bg); color: var(--accent-emerald);">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">bolt</span>
+            Live
+          </span>
+        </div>
+
+        <!-- Account & Auth Card -->
+        <section aria-label="Account session" class="rounded-xl theme-panel border p-4 flex flex-col gap-3.5 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-10 h-10 rounded-full theme-btn-primary font-headline font-bold text-sm flex items-center justify-center shrink-0">HR</div>
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span id="sidebar-username" class="font-headline font-semibold text-sm">Guest</span>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold theme-brand-tint">user</span>
+                </div>
+                <p id="sidebar-email" class="text-xs theme-text-muted">Sign in to start chatting</p>
+              </div>
+            </div>
+            <button id="toggle-auth-fields" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg theme-subtle border text-xs font-semibold hover:opacity-90">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">manage_accounts</span>
+              Edit
+            </button>
+          </div>
+
+          <form id="auth-form" class="flex flex-col gap-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">
+              <label class="relative flex items-center">
+                <span class="material-symbols-outlined text-[18px] absolute left-3 theme-text-muted pointer-events-none" aria-hidden="true">person</span>
+                <input id="auth-username" type="text" value="" aria-label="Username" placeholder="Username" class="w-full rounded-lg theme-subtle border pl-9 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              </label>
+              <label class="relative flex items-center">
+                <span class="material-symbols-outlined text-[18px] absolute left-3 theme-text-muted pointer-events-none" aria-hidden="true">alternate_email</span>
+                <input id="auth-email" type="email" value="" aria-label="Email" placeholder="Email" class="w-full rounded-lg theme-subtle border pl-9 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              </label>
+              <label class="relative flex items-center">
+                <span class="material-symbols-outlined text-[18px] absolute left-3 theme-text-muted pointer-events-none" aria-hidden="true">key</span>
+                <input id="auth-password" type="password" value="" aria-label="Password" placeholder="Password" class="w-full rounded-lg theme-subtle border pl-9 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              </label>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 pt-1">
+              <button id="signup-btn" type="button" class="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-lg theme-subtle border text-xs font-semibold hover:opacity-90">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">person_add</span>
+                Sign up
+              </button>
+              <button id="login-btn" type="button" class="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-lg theme-btn-primary text-xs font-semibold shadow-sm">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">login</span>
+                Log in
+              </button>
+              <button id="logout-btn" type="button" disabled class="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-lg text-xs font-semibold" style="background-color: var(--accent-rose-bg); color: var(--accent-rose);">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">logout</span>
+                Log out
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Rooms & Channels Card -->
+        <section aria-label="Chat rooms" class="rounded-xl theme-panel border p-4 flex flex-col gap-3 shadow-sm">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-sm font-bold flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[18px]" style="color: var(--brand-primary);" aria-hidden="true">forum</span>
+              Active Rooms
+            </h2>
+            <span class="font-mono text-xs theme-text-muted">Rooms</span>
+          </div>
+
+          <div id="room-list" class="flex flex-col gap-1.5">
+            <button data-room="general" type="button" class="room-btn w-full flex items-center justify-between px-3 py-2 rounded-lg theme-btn-primary text-sm font-semibold transition-colors">
+              <span class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tag</span>
+                <span class="font-mono">general</span>
+              </span>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-black/25 text-white">Live</span>
+            </button>
+
+            <button data-room="announcements" type="button" class="room-btn w-full flex items-center justify-between px-3 py-2 rounded-lg theme-subtle border text-sm font-medium hover:opacity-90 transition-colors">
+              <span class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px]" style="color: var(--accent-amber);" aria-hidden="true">campaign</span>
+                <span class="font-mono">announcements</span>
+              </span>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold" style="background-color: var(--accent-amber-bg); color: var(--accent-amber);">Room</span>
+            </button>
+
+            <button data-room="dev-ops" type="button" class="room-btn w-full flex items-center justify-between px-3 py-2 rounded-lg theme-subtle border text-sm font-medium hover:opacity-90 transition-colors">
+              <span class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px]" style="color: var(--accent-teal);" aria-hidden="true">terminal</span>
+                <span class="font-mono">dev-ops</span>
+              </span>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold" style="background-color: var(--accent-teal-bg); color: var(--accent-teal);">Room</span>
+            </button>
+
+            <button data-room="design-lab" type="button" class="room-btn w-full flex items-center justify-between px-3 py-2 rounded-lg theme-subtle border text-sm font-medium hover:opacity-90 transition-colors">
+              <span class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px]" style="color: var(--accent-rose);" aria-hidden="true">palette</span>
+                <span class="font-mono">design-lab</span>
+              </span>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold" style="background-color: var(--accent-rose-bg); color: var(--accent-rose);">Room</span>
+            </button>
+          </div>
+
+          <form id="room-form" class="flex flex-col gap-2 pt-2 border-t" style="border-color: var(--border-soft);">
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[18px] absolute left-3 theme-text-muted pointer-events-none" aria-hidden="true">meeting_room</span>
+              <input id="room-input" type="text" value="general" aria-label="Room name" placeholder="Enter room name" class="w-full rounded-lg theme-subtle border pl-9 pr-3 py-2 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="submit" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg theme-btn-primary text-xs font-semibold">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add_circle</span>
+                Join room
+              </button>
+              <button id="leave-room-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg theme-subtle border text-xs font-semibold hover:opacity-90">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">exit_to_app</span>
+                Leave room
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Personal notes (protected Notes API) -->
+        <section id="notes-panel" aria-label="Personal notes" class="rounded-xl theme-panel border p-4 flex flex-col gap-3 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-headline text-sm font-bold flex items-center gap-2"><span class="material-symbols-outlined" style="color:var(--brand-primary)">sticky_note_2</span> My Notes</h2>
+            <span id="notes-count" class="font-mono text-xs theme-text-muted">0 saved</span>
+          </div>
+          <input id="note-title" maxlength="100" placeholder="Note title" class="w-full rounded-lg theme-subtle border px-3 py-2 text-sm">
+          <textarea id="note-content" maxlength="5000" rows="3" placeholder="Write a private note..." class="w-full rounded-lg theme-subtle border px-3 py-2 text-sm resize-y"></textarea>
+          <div class="flex gap-2"><button id="save-note-btn" type="button" class="flex-1 rounded-lg theme-btn-primary px-3 py-2 text-xs font-semibold" disabled>Save note</button><button id="cancel-edit-note" type="button" class="rounded-lg theme-subtle border px-3 py-2 text-xs font-semibold hidden">Cancel</button></div>
+          <div id="notes-list" class="flex flex-col gap-2"><p class="text-xs theme-text-muted">Log in to view your private notes.</p></div>
+          <div id="admin-tools" class="hidden border-t pt-3" style="border-color:var(--border-soft)"><div class="flex items-center justify-between"><span class="text-xs font-bold">Admin controls</span><button id="load-admin-btn" type="button" class="text-xs font-semibold theme-text-muted">Manage users</button></div><div id="admin-users" class="mt-2 flex flex-col gap-2"></div></div>
+        </section>
+
+        <!-- Online Participants -->
+        <div class="flex items-center justify-between px-1">
+          <div class="flex items-center gap-1.5">
+            <span class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold" style="background-color: var(--brand-primary); color: var(--brand-on-primary);">HR</span>
+            <span class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold" style="background-color: var(--accent-emerald); color: #FFFFFF;">AR</span>
+            <span class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold" style="background-color: var(--accent-amber); color: #FFFFFF;">MK</span>
+            <span class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold" style="background-color: var(--accent-rose); color: #FFFFFF;">SL</span>
+          </div>
+          <span class="text-xs font-medium theme-text-muted">Sign in to see members</span>
+        </div>
+      </aside>
+
+      <!-- MAIN CHAT WORKSPACE -->
+      <main class="lg:col-span-8 flex flex-col justify-between theme-panel">
+        <!-- Top Bar: Active Room + Connection ID + Live Theme Switcher -->
+        <header class="px-6 py-4 border-b flex flex-wrap items-center justify-between gap-4" style="border-color: var(--border-soft);">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl theme-brand-tint flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">tag</span>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 id="active-room-heading" class="font-headline text-lg font-bold">#general</h2>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold" style="background-color: var(--accent-emerald-bg); color: var(--accent-emerald);">
+                  <span class="material-symbols-outlined text-[13px]" aria-hidden="true">verified</span>
+                  Encrypted
+                </span>
+              </div>
+              <p class="font-mono text-xs theme-text-muted">JWT-secured · Live Socket.IO</p>
+            </div>
+          </div>
+
+          <!-- Interactive Theme Switcher -->
+          <div class="flex items-center gap-1.5 p-1 rounded-full theme-subtle border" role="group" aria-label="Color themes">
+            <span class="material-symbols-outlined text-[16px] pl-2 pr-1 theme-text-muted" aria-hidden="true">palette</span>
+            <button data-set-theme="cobalt" type="button" class="theme-pill px-3 py-1 rounded-full text-xs font-semibold theme-btn-primary">Cobalt</button>
+            <button data-set-theme="midnight" type="button" class="theme-pill px-3 py-1 rounded-full text-xs font-semibold theme-text-muted hover:opacity-80">Midnight</button>
+            <button data-set-theme="sunset" type="button" class="theme-pill px-3 py-1 rounded-full text-xs font-semibold theme-text-muted hover:opacity-80">Sunset</button>
+            <button data-set-theme="plum" type="button" class="theme-pill px-3 py-1 rounded-full text-xs font-semibold theme-text-muted hover:opacity-80">Plum</button>
+          </div>
+        </header>
+
+        <!-- Live Message & Event Stream -->
+        <section id="chat-stream" aria-label="Chat messages" class="flex-1 p-6 flex flex-col gap-4 overflow-y-auto min-h-[480px]">
+          <div id="chat-empty" class="m-auto text-center max-w-sm py-12">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl theme-brand-tint flex items-center justify-center"><span class="material-symbols-outlined text-3xl">forum</span></div>
+            <h3 class="font-headline text-lg font-bold">Your conversation starts here</h3>
+            <p class="text-sm theme-text-muted mt-2">Create an account or log in, then join a room to start secure real-time messaging.</p>
+          </div>
+        </section>
+
+        <!-- Message Composer -->
+        <footer class="px-6 py-4 border-t theme-subtle" style="border-color: var(--border-soft);">
+          <form id="message-form" class="flex items-center gap-2.5">
+            <button type="button" aria-label="Attach file" class="w-10 h-10 rounded-full theme-panel border flex items-center justify-center theme-text-muted hover:opacity-80 shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">attach_file</span>
+            </button>
+            <div class="relative flex-1 flex items-center">
+              <input id="message-input" type="text" aria-label="Type a message" placeholder="Type a message to #general..." class="w-full rounded-full theme-panel border pl-4 pr-11 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <button type="button" aria-label="Insert reaction" class="absolute right-3 theme-text-muted hover:opacity-80 flex items-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mood</span>
+              </button>
+            </div>
+            <button type="submit" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full theme-btn-primary text-sm font-semibold shadow-sm shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+              Send
+            </button>
+          </form>
+        </footer>
+      </main>
+
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const body = document.body;
+      let token = null, socket = null, currentUser = null, currentRoom = 'general', editingNote = null;
+      const stream = $('chat-stream');
+      const themes = document.querySelectorAll('[data-set-theme]');
+      const roomButtons = document.querySelectorAll('.room-btn');
+
+      function timeLabel(value) { return new Date(value || Date.now()).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}); }
+      function eventLine(message, type='system') {
+        const item = document.createElement('div');
+        item.className = 'rounded-xl px-4 py-2.5 text-xs font-mono ' + (type === 'error' ? 'bg-rose-100 text-rose-700' : type === 'success' ? 'bg-emerald-100 text-emerald-700' : 'theme-subtle theme-text-muted');
+        item.textContent = '[' + timeLabel() + '] ' + message;
+        stream.querySelector('#chat-empty')?.remove(); stream.appendChild(item); stream.scrollTop = stream.scrollHeight;
+      }
+      function chatMessage(m) {
+        const mine = currentUser && m.user === currentUser.username;
+        const row = document.createElement('div'); row.className = 'flex items-start gap-3 ' + (mine ? 'justify-end' : '');
+        const bubble = document.createElement('div'); bubble.className = 'max-w-[85%] flex flex-col gap-1 ' + (mine ? 'items-end' : '');
+        const meta = document.createElement('div'); meta.className = 'flex gap-2 items-center text-xs theme-text-muted';
+        const who = document.createElement('strong'); who.textContent = mine ? m.user + ' (you)' : m.user;
+        const when = document.createElement('span'); when.textContent = timeLabel(m.time); meta.append(who, when);
+        const text = document.createElement('div'); text.className = 'px-4 py-3 rounded-2xl text-sm leading-relaxed shadow-sm ' + (mine ? 'theme-btn-primary rounded-tr-sm' : 'theme-subtle border rounded-tl-sm'); text.textContent = m.message;
+        bubble.append(meta,text); row.appendChild(bubble); stream.querySelector('#chat-empty')?.remove(); stream.appendChild(row); stream.scrollTop=stream.scrollHeight;
+      }
+      async function api(url, options={}) {
+        const headers = {'Content-Type':'application/json', ...(options.headers||{})}; if (token) headers.Authorization = 'Bearer ' + token;
+        const response = await fetch(url,{...options,headers}); let data={}; try { data=await response.json(); } catch {}
+        if (!response.ok) throw new Error(data.message || 'Request failed'); return data;
+      }
+      function setAuthenticated(user, jwt) {
+        currentUser=user; token=jwt; localStorage.setItem('secureConnectToken',jwt);
+        $('sidebar-username').textContent=user.username; $('sidebar-email').textContent=user.email;
+        document.querySelector('.theme-panel .theme-brand-tint');
+        document.querySelectorAll('#auth-form input').forEach(el=>el.disabled=true);
+        $('signup-btn').disabled=true; $('login-btn').disabled=true; $('logout-btn').disabled=false;
+        $('save-note-btn').disabled=false; $('admin-tools').classList.toggle('hidden',user.role!=='admin');
+        eventLine('Authenticated as '+user.username+' · '+user.role,'success'); connectSocket(); loadNotes();
+      }
+      function connectSocket() {
+        if(socket) socket.disconnect(); socket=io({auth:{token}});
+        socket.on('connect',()=>{eventLine('Realtime connection established · '+socket.id,'success'); setRoom(currentRoom);});
+        socket.on('connect_error',e=>eventLine('Realtime connection: '+e.message,'error'));
+        socket.on('chatMessage',chatMessage);
+        socket.on('systemMessage',m=>{if(m.room===currentRoom) eventLine('#'+m.room+' · '+m.message);});
+        socket.on('chatError',m=>eventLine(m,'error'));
+        socket.on('notification',n=>{eventLine(n.message,'success');loadNotes();});
+      }
+      async function auth(kind) {
+        try {
+          const payload=kind==='signup'?{username:$('auth-username').value.trim(),email:$('auth-email').value.trim(),password:$('auth-password').value}:{email:$('auth-email').value.trim(),password:$('auth-password').value};
+          const result=await api('/api/auth/'+kind,{method:'POST',body:JSON.stringify(payload)});
+          if(kind==='signup'){eventLine('Account created. Log in to continue.','success');return;}
+          setAuthenticated(result.user,result.token);
+        } catch(e){eventLine(e.message,'error');}
+      }
+      $('signup-btn').addEventListener('click',()=>auth('signup'));
+      $('login-btn').addEventListener('click',()=>auth('login'));
+      $('toggle-auth-fields').addEventListener('click',()=>document.querySelectorAll('#auth-form input').forEach(el=>el.disabled=!el.disabled));
+      $('logout-btn').addEventListener('click',async()=>{
+        try{await api('/api/auth/logout',{method:'POST'});}catch{}
+        if(socket)socket.disconnect();socket=null;token=null;currentUser=null;localStorage.removeItem('secureConnectToken');
+        $('sidebar-username').textContent='Guest';$('sidebar-email').textContent='Sign in to start chatting';
+        document.querySelectorAll('#auth-form input').forEach(el=>el.disabled=false);$('signup-btn').disabled=false;$('login-btn').disabled=false;$('logout-btn').disabled=true;
+        $('save-note-btn').disabled=true;$('admin-tools').classList.add('hidden');$('notes-list').textContent='Log in to view your private notes.';$('notes-count').textContent='0 saved';eventLine('You have logged out.');
+      });
+      function setRoom(name) {
+        const clean=String(name||'').replace(/^#/,'').trim().toLowerCase(); if(!/^[a-z0-9_-]{1,30}$/.test(clean))return eventLine('Room names: letters, numbers, _ and - (max 30).','error');
+        if(!socket || !socket.connected)return eventLine('Log in and connect before joining a room.','error');
+        currentRoom=clean; $('room-input').value=clean;$('active-room-heading').textContent='#'+clean;$('message-input').placeholder='Message #'+clean+'...';
+        roomButtons.forEach(b=>{const active=b.dataset.room===clean;b.className='room-btn w-full flex items-center justify-between px-3 py-2 rounded-lg '+(active?'theme-btn-primary':'theme-subtle border')+' text-sm font-semibold transition-colors';});
+        socket.emit('joinRoom',clean); eventLine('Joining #'+clean+'…');
+      }
+      roomButtons.forEach(b=>b.addEventListener('click',()=>setRoom(b.dataset.room)));
+      $('room-form').addEventListener('submit',e=>{e.preventDefault();setRoom($('room-input').value);});
+      $('leave-room-btn').addEventListener('click',()=>{if(socket)socket.emit('leaveRoom',currentRoom);});
+      $('message-form').addEventListener('submit',e=>{e.preventDefault();const message=$('message-input').value.trim();if(!message||!socket)return;socket.emit('chatMessage',{room:currentRoom,message});$('message-input').value='';});
+      themes.forEach(p=>p.addEventListener('click',()=>{const theme=p.dataset.setTheme;body.dataset.theme=theme;themes.forEach(x=>x.className='theme-pill px-3 py-1 rounded-full text-xs font-semibold '+(x===p?'theme-btn-primary':'theme-text-muted hover:opacity-80'));localStorage.setItem('secureConnectTheme',theme);}));
+      const savedTheme=localStorage.getItem('secureConnectTheme');if(savedTheme&&['cobalt','midnight','sunset','plum'].includes(savedTheme))document.querySelector('[data-set-theme="'+savedTheme+'"]').click();
+
+      function renderNotes(notes) {
+        $('notes-count').textContent=notes.length+' saved'; const list=$('notes-list');list.replaceChildren();
+        if(!notes.length){const p=document.createElement('p');p.className='text-xs theme-text-muted';p.textContent='No notes yet. Add your first private note.';list.append(p);return;}
+        notes.forEach(note=>{const card=document.createElement('article');card.className='rounded-lg theme-subtle border p-3';const title=document.createElement('h3');title.className='font-semibold text-sm';title.textContent=note.title;const content=document.createElement('p');content.className='text-xs theme-text-muted mt-1 whitespace-pre-wrap break-words';content.textContent=note.content;const actions=document.createElement('div');actions.className='flex gap-3 mt-2';const edit=document.createElement('button');edit.className='text-xs font-semibold';edit.textContent='Edit';edit.onclick=()=>{$('note-title').value=note.title;$('note-content').value=note.content;editingNote=note._id;$('save-note-btn').textContent='Update note';$('cancel-edit-note').classList.remove('hidden');};const del=document.createElement('button');del.className='text-xs font-semibold text-rose-600';del.textContent='Delete';del.onclick=async()=>{if(!confirm('Delete this note?'))return;try{await api('/api/notes/'+note._id,{method:'DELETE'});loadNotes();}catch(e){eventLine(e.message,'error');}};actions.append(edit,del);card.append(title,content,actions);list.append(card);});
+      }
+      async function loadNotes(){if(!token)return;try{renderNotes(await api('/api/notes'));}catch(e){eventLine(e.message,'error');}}
+      $('save-note-btn').addEventListener('click',async()=>{const title=$('note-title').value.trim(),content=$('note-content').value.trim();try{if(!title||!content)throw new Error('Enter both a title and note content.');await api(editingNote?'/api/notes/'+editingNote:'/api/notes',{method:editingNote?'PUT':'POST',body:JSON.stringify({title,content})});$('note-title').value='';$('note-content').value='';editingNote=null;$('save-note-btn').textContent='Save note';$('cancel-edit-note').classList.add('hidden');loadNotes();}catch(e){eventLine(e.message,'error');}});
+      $('cancel-edit-note').addEventListener('click',()=>{editingNote=null;$('note-title').value='';$('note-content').value='';$('save-note-btn').textContent='Save note';$('cancel-edit-note').classList.add('hidden');});
+      $('load-admin-btn').addEventListener('click',async()=>{try{const users=await api('/api/admin/users');const host=$('admin-users');host.replaceChildren();users.forEach(u=>{const line=document.createElement('div');line.className='flex items-center justify-between gap-2 text-xs';const label=document.createElement('span');label.textContent=u.username+' · '+u.role;const select=document.createElement('select');select.className='rounded border theme-subtle p-1';['user','admin'].forEach(role=>{const o=document.createElement('option');o.value=role;o.textContent=role;o.selected=role===u.role;select.append(o);});select.onchange=async()=>{try{await api('/api/admin/users/'+u._id+'/role',{method:'PUT',body:JSON.stringify({role:select.value})});eventLine('Updated '+u.username+' role.','success');}catch(e){eventLine(e.message,'error');}};line.append(label,select);host.append(line);});}catch(e){eventLine(e.message,'error');}});
+
+      // Restore a valid saved session after refresh.
+      const savedToken=localStorage.getItem('secureConnectToken');if(savedToken){token=savedToken;api('/api/auth/me').then(user=>setAuthenticated(user,savedToken)).catch(()=>{localStorage.removeItem('secureConnectToken');token=null;});}
+    })();
+  </script>
+
+
+</body></html>
